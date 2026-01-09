@@ -36,7 +36,7 @@ def generate():
     content += f"*A directory of {total_number_of_companies} tech companies in Greece with direct links to their jobs and LinkedIn presence.*\n\n"
 
     content += "| Company | Sector | Resources |\n"
-    content += "| :--- | :--- | :--- | :--- |\n"
+    content += "| :--- | :--- | :--- |\n"
     for c in all_companies:
         company_url = c.get("url")
         if company_url:
