@@ -56,7 +56,7 @@ def generate():
         )
         focus_sector = c.get("sector", "N/A")
         content += (
-            f"| **{company_name_md}** | {focus_sector} | {careers_link_md} - "
+            f"| **{company_name_md}** | {focus_sector} | {careers_link_md},"
             f"{linkedin_link_md} |\n"
         )
     content += "\n---\n"
