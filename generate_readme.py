@@ -35,27 +35,29 @@ def generate():
     total_number_of_companies = len({c["name"] for c in all_companies})
     content += f"*A directory of {total_number_of_companies} tech companies in Greece with direct links to their jobs and LinkedIn presence.*\n\n"
 
-    content += "### List of Companies\n"
-    for idx, c in enumerate(all_companies, start=1):
+    content += "| Company | Sector | Resources |\n"
+    content += "| :--- | :--- | :--- | :--- |\n"
+    for c in all_companies:
         company_url = c.get("url")
-        company_name_md = f"[{c['name']}]({company_url})" if company_url else c["name"]
+        if company_url:
+            company_name_md = f"[{c['name']}]({company_url})"
+        else:
+            company_name_md = c["name"]
 
         careers_link = c.get("careers_url", "N/A")
         careers_link_md = (
-            f"[Careers Page]({careers_link})" if careers_link != "N/A" else "N/A"
+            f"[Careers]({careers_link})" if careers_link != "N/A" else "N/A"
         )
-
         linkedin_link = c.get("linkedin_company_id", "N/A")
         if linkedin_link != "N/A":
             linkedin_link = f"https://www.linkedin.com/company/{linkedin_link}"
         linkedin_link_md = (
-            f"[LinkedIn Profile]({linkedin_link})" if linkedin_link != "N/A" else "N/A"
+            f"[LinkedIn]({linkedin_link})" if linkedin_link != "N/A" else "N/A"
         )
-
         focus_sector = c.get("sector", "N/A")
         content += (
-            f"{idx}. **{company_name_md}** specializes in the **{focus_sector}** sector. "
-            f"You can find their {careers_link_md} and {linkedin_link_md}.\n"
+            f"| **{company_name_md}** | {focus_sector} | {careers_link_md} - "
+            f"{linkedin_link_md} |\n"
         )
     content += "\n---\n"
 
